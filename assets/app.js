@@ -433,7 +433,7 @@
     if (state.query.trim()) {
       ui.count.textContent = '검색 결과 ' + posts.length + '개';
     } else if (state.tag !== ALL_TAG) {
-      ui.count.textContent = posts.length + '개';
+      ui.count.textContent = '#' + state.tag + ' ' + posts.length + '개';
     } else {
       ui.count.textContent = '글 ' + posts.length + '개';
     }

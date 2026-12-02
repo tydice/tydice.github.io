@@ -1,6 +1,6 @@
 # tydice.github.io
 
-박도형(tydice)의 개인 블로그. 짧은 메모와 스크랩을 모아 둡니다.
+tydice의 개인 블로그. 짧은 메모와 스크랩을 모아 둡니다.
 **https://tydice.github.io/**
 
 GitHub Pages가 그대로 서빙하는 정적 사이트입니다. 빌드 과정이 없고 Jekyll을 쓰지 않습니다(`.nojekyll`).

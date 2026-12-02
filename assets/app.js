@@ -21,7 +21,9 @@
     rTags: $('#reader-tags'),
     rSource: $('#reader-source'),
     rBody: $('#reader-body'),
-    rNote: $('#reader-note')
+    rNote: $('#reader-note'),
+    comments: $('#comments'),
+    giscus: $('#giscus-container')
   };
 
   var state = {
@@ -518,6 +520,10 @@
 
     ui.rBody.innerHTML = '<p class="skeleton">불러오는 중…</p>';
     document.title = post.title + ' — tydice';
+
+    if (ui.comments) ui.comments.hidden = false;
+    mountGiscus(post.slug);
+
     window.scrollTo(0, 0);
 
     bodyOf(post).then(function (text) {
@@ -540,6 +546,8 @@
     ui.reader.hidden = true;
     ui.home.hidden = false;
     document.title = SITE_TITLE;
+
+    clearGiscus();
 
     renderTags();
     renderList();
@@ -574,6 +582,68 @@
     if (state.key !== 'home|' + state.tag) showHome();
   }
 
+  /* ---------------- giscus comments ---------------- */
+
+  var GISCUS_ORIGIN = 'https://giscus.app';
+  var GISCUS = {
+    repo: 'tydice/tydice.github.io',
+    repoId: 'MDEwOlJlcG9zaXRvcnkxODUwMjI5NjU=',
+    category: 'General',
+    categoryId: 'DIC_kwDOCwc59c4DMe2u'
+  };
+
+  function giscusTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function clearGiscus() {
+    if (!ui.giscus) return;
+    ui.giscus.textContent = '';
+    ui.giscus.dataset.slug = '';
+  }
+
+  function mountGiscus(slug) {
+    if (!ui.giscus || !slug) return;
+
+    clearGiscus();
+    ui.giscus.dataset.slug = slug;
+
+    /* giscus 는 script 의 부모 요소 안에 iframe 을 그립니다.
+       글을 옮길 때마다 새 host 를 만들어 이전 iframe 과 script 를 통째로 떼어냅니다. */
+    var host = document.createElement('div');
+    host.className = 'giscus-host';
+    ui.giscus.appendChild(host);
+
+    var s = document.createElement('script');
+    s.src = GISCUS_ORIGIN + '/client.js';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.setAttribute('data-repo', GISCUS.repo);
+    s.setAttribute('data-repo-id', GISCUS.repoId);
+    s.setAttribute('data-category', GISCUS.category);
+    s.setAttribute('data-category-id', GISCUS.categoryId);
+    s.setAttribute('data-mapping', 'specific');
+    s.setAttribute('data-term', slug);
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '1');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', 'top');
+    s.setAttribute('data-theme', giscusTheme());
+    s.setAttribute('data-lang', 'ko');
+    s.setAttribute('data-loading', 'lazy');
+    host.appendChild(s);
+  }
+
+  function syncGiscusTheme() {
+    if (!ui.giscus) return;
+    var frames = ui.giscus.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      var win = frames[i].contentWindow;
+      if (!win) continue;
+      win.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, GISCUS_ORIGIN);
+    }
+  }
+
   /* ---------------- theme ---------------- */
 
   function initTheme() {
@@ -587,6 +657,7 @@
     ui.themeBtn.addEventListener('click', function () {
       var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       apply(next);
+      syncGiscusTheme();
       try { localStorage.setItem('tydice-theme', next); } catch (e) {}
     });
   }

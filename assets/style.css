@@ -605,6 +605,38 @@ html[data-theme="dark"] .badge { background: #1b1f25; }
   border-top: 1px solid var(--line);
 }
 
+/* ---------- comments (giscus) ---------- */
+
+.comments {
+  margin-top: 52px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.comments-title {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.giscus-slot {
+  min-height: 120px;
+}
+
+.giscus-host .giscus,
+.giscus-slot iframe {
+  width: 100%;
+}
+
+/* 댓글이 본문과 이어지므로 아래 footer 의 구분선은 하나만 남깁니다. */
+.comments:not([hidden]) + .reader-footer {
+  margin-top: 34px;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .post-note {
   margin: 0 0 20px;
   padding: 12px 14px;

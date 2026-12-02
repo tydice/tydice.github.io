@@ -644,6 +644,37 @@
     }
   }
 
+  /* data-loading="lazy" 라서 iframe 이 나중에 붙습니다.
+     그 사이에 테마를 바꾸면 setConfig 메시지가 갈 곳이 없으므로,
+     iframe 이 생길 때마다 현재 테마를 다시 보내 맞춥니다. */
+  function watchGiscusFrames() {
+    if (!ui.giscus) return;
+    var known = [];
+
+    function watch(frame) {
+      if (known.indexOf(frame) !== -1) return;
+      known.push(frame);
+      frame.addEventListener('load', function () {
+        syncGiscusTheme();
+        setTimeout(syncGiscusTheme, 400);
+      });
+      setTimeout(syncGiscusTheme, 300);
+      setTimeout(syncGiscusTheme, 1500);
+    }
+
+    function scan() {
+      if (!ui.giscus) return;
+      var frames = ui.giscus.querySelectorAll('iframe');
+      if (!frames.length) { known.length = 0; return; }
+      for (var i = 0; i < frames.length; i++) watch(frames[i]);
+    }
+
+    if (window.MutationObserver) {
+      new MutationObserver(scan).observe(ui.giscus, { childList: true, subtree: true });
+    }
+    scan();
+  }
+
   /* ---------------- theme ---------------- */
 
   function initTheme() {
@@ -729,6 +760,7 @@
     initSearch();
     initKeys();
     initBackLinks();
+    watchGiscusFrames();
 
     window.addEventListener('hashchange', route);
     window.addEventListener('popstate', route);

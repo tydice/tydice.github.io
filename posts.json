@@ -1,5 +1,18 @@
 [
   {
+    "slug": "2026-12-09-addy-osmani-ambition-agent-bottleneck",
+    "title": "AI에게 작은 일만 시켰다면 — 애디 오스마니의 「당신의 야망이 에이전트의 병목이다」, 여덟 가지 관점",
+    "date": "2026-12-09",
+    "tags": ["스크랩", "AI", "유튜브"],
+    "type": "scrap",
+    "summary": "AI를 써도 일이 그대로인 이유는 실력이 아니라 맡기는 일의 크기라는 진단. 크게 맡기면 엉터리도 늘어나므로 '검증까지 끝낸 10배'를 노리고, 예상 기간을 30으로 나눠 걸림돌을 찾고, 실패한 일은 '불가능 목록'에 남긴다.",
+    "file": "posts/2026-12-09-addy-osmani-ambition-agent-bottleneck.md",
+    "source": {
+      "url": "https://youtu.be/vXrTBF366WA",
+      "title": "클로드코드 천재 엔지니어가 알려주는 미친 인사이트(feat. 애디 오스마니) · AI 비밀무기"
+    }
+  },
+  {
     "slug": "2026-12-02-mark-tilbury-ai-five-years",
     "title": "구독자 900만 재테크 유튜버 마크 틸버리가 큰 전환마다 봤다는 세 부류 — 컴퓨터·인터넷·소셜 미디어, 그리고 AI",
     "date": "2026-12-02",

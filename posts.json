@@ -1,5 +1,31 @@
 [
   {
+    "slug": "2026-12-13-elon-musk-tim-pool-interview",
+    "title": "일론 머스크, \"특이점은 이미 시작됐다\" — 초지능·로봇·화성까지, 팀 풀 쇼 1시간 20분 인터뷰",
+    "date": "2026-12-13",
+    "tags": ["스크랩", "AI", "유튜브"],
+    "type": "scrap",
+    "summary": "특이점은 이미 시작됐고 달라진 것은 재귀의 시간상수가 짧아진 것뿐이라는 진단. 보편적 에픽 소득 5~10년, 수십억 대 로봇, 차량 20대를 소유하는 소득 경로까지. 다만 무서운 것은 종말이 아니라 전환기다.",
+    "file": "posts/2026-12-13-elon-musk-tim-pool-interview.md",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=b7gSSYV6dtQ",
+      "title": "일론 머스크와 1시간 대화 · ARBTY | 아비트라리"
+    }
+  },
+  {
+    "slug": "2026-12-13-alex-kal-ai-cyber-war",
+    "title": "AI 사이버전쟁은 이미 시작됐다 — '나아지기 전에 더 나빠질 것', 그리고 오늘 저녁에 할 수 있는 일",
+    "date": "2026-12-13",
+    "tags": ["스크랩", "AI", "유튜브"],
+    "type": "scrap",
+    "summary": "판을 바꾼 것은 초지능이 아니라 누구나 쓸 수 있게 된 평범한 AI다. 해킹의 진입 장벽이 내려갔고, 방어는 지루한 기본기로 돌아온다 — 유출됐다고 가정하고, MFA·패스키를 켜고, 링크는 검사하고, 전화 전에 문자를 받아라.",
+    "file": "posts/2026-12-13-alex-kal-ai-cyber-war.md",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=XuJfRprw1ak",
+      "title": "ai cyber war has begun, it's going to get worse before it gets better · Alex Kal"
+    }
+  },
+  {
     "slug": "2026-12-09-addy-osmani-ambition-agent-bottleneck",
     "title": "AI에게 작은 일만 시켰다면 — 애디 오스마니의 「당신의 야망이 에이전트의 병목이다」, 여덟 가지 관점",
     "date": "2026-12-09",
